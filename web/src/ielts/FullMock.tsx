@@ -4,6 +4,7 @@ import { band, encourage } from "./format";
 import { createMock, getMock, startMockModule } from "./mockApi";
 import type { MockReport, ModuleKey, ModuleStatus } from "./mockApi";
 import { ModuleNav } from "./ModuleNav";
+import { SAMPLE_HINT, SampleBadge } from "./SampleBadge";
 import { getListening, startListening } from "./listeningApi";
 import type { ListeningAttempt } from "./listeningTypes";
 import { ListeningSit } from "./ListeningSit";
@@ -177,9 +178,9 @@ export function FullMock({ pollMs = POLL_MS, autosaveMs }: FullMockProps) {
       await refresh(report.id);
     });
 
-  const begin = () =>
+  const begin = (sample = false) =>
     run(async () => {
-      const report = await createMock();
+      const report = await createMock(sample);
       remember(report.id);
       await openModule(report, "listening");
     });
@@ -252,6 +253,9 @@ export function FullMock({ pollMs = POLL_MS, autosaveMs }: FullMockProps) {
             <button className="ielts-primary" onClick={() => void begin()} disabled={busy}>
               {busy ? "Starting..." : "Start full mock"}
             </button>
+            <button onClick={() => void begin(true)} disabled={busy} title={SAMPLE_HINT}>
+              Quick sample full mock (about 5 minutes)
+            </button>
           </div>
         </section>
       )}
@@ -318,6 +322,7 @@ function Overview({
     <article className="ielts-report" aria-label="Full mock result">
       <section className="ielts-hero" aria-label="Overall band">
         <p className="ielts-eyebrow">
+          {report.sample && <SampleBadge />}{" "}
           {report.sample
             ? "Sample-based overall band (not a real mock score)"
             : report.partial
