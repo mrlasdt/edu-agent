@@ -26,3 +26,7 @@ export function encourage(value: number): string {
   if (value >= 5) return "You are getting there. Steady practice moves this band.";
   return "A start to build on. Every test shows you exactly what to practise next.";
 }
+
+export function clockWarnAtS(sample: boolean | undefined): number {
+  return sample ? 60 : 5 * 60;
+}
