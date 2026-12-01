@@ -130,7 +130,7 @@ test("the quick sample full mock runs Listening, Reading and Writing to a sample
 
   // The sample overall band, labelled so it never passes for a real score
   await expect(page.getByLabel("Mock overall band 7.5")).toBeVisible();
-  await expect(page.getByText("Sample overall band (not a real mock score)")).toBeVisible();
+  await expect(page.getByText("Sample-based overall band (not a real mock score)")).toBeVisible();
   await expect(page.getByText("SAMPLE", { exact: true })).toBeVisible();
   expect(seen.writingBody).toContain("word word");
 });

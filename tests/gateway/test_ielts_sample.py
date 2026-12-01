@@ -15,6 +15,7 @@ from services.gateway.src.gateway.ielts.reading_digest import build_digest as re
 from services.gateway.src.gateway.ielts_coach import find_report
 from services.gateway.src.gateway.ielts_store import AttemptStore, allowed_s_for
 from tests.gateway.test_ielts_mock import (  # noqa: F401 - fixtures
+    assessor,
     client,
     clock,
     modules_of,

@@ -38,12 +38,11 @@ export interface MockReport {
   modules: ModuleStatus[];
   overall: number | null;
   partial: boolean;
-  /** True when a skill band in the overall came from a quick sample. */
+  /** True for the quick sample mock, or when a skill band in the overall came from a quick sample. */
   sample?: boolean;
   overall_note: string;
   overall_source_url: string;
   next_module: NextModule | null;
-  sample?: boolean;
   disclaimer: string;
 }
 
