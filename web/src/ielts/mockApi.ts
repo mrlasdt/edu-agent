@@ -38,7 +38,7 @@ export interface MockReport {
   modules: ModuleStatus[];
   overall: number | null;
   partial: boolean;
-  /** True when a skill band in the overall came from a quick sample. */
+  /** True for the quick sample mock, or when a skill band in the overall came from a quick sample. */
   sample?: boolean;
   overall_note: string;
   overall_source_url: string;
@@ -49,7 +49,8 @@ export interface MockReport {
 const base = "/ielts/mock";
 
 export const listMocks = (signal?: AbortSignal) => requestJson<MockReport[]>(base, { signal });
-export const createMock =() => requestJson<MockReport>(base, { method: "POST" });
+export const createMock = (sample = false) =>
+  requestJson<MockReport>(`${base}${sample ? "?sample=true" : ""}`, { method: "POST" });
 export const getMock = (id: string, signal?: AbortSignal) =>
   requestJson<MockReport>(`${base}/${id}`, { signal });
 /** `sample` starts the quick sample of Speaking (one short question per part); other modules ignore it. */

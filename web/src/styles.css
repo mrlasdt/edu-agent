@@ -200,6 +200,7 @@ a.ielts-primary { display: inline-block; min-height: 42px; padding: 0.55rem 1rem
 .ielts-primary:hover:not(:disabled) { filter: brightness(1.08); }
 .ielts-hint { font-size: 0.88rem; color: var(--muted); }
 .ielts-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ielts-sample-badge { display: inline-block; padding: 1px 8px; border: 1px solid #b45309; border-radius: 4px; background: #fef3c7; color: #78350f; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; }
 .ielts-eyebrow { margin: 0 0 4px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
 .ielts-error { padding: 12px 14px; border-radius: var(--radius); background: var(--bad-bg); color: var(--bad); }
 .ielts-chip { display: inline-block; padding: 2px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: 0.78rem; white-space: nowrap; background: var(--card); }

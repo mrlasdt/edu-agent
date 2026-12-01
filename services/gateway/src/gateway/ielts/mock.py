@@ -95,7 +95,8 @@ class MockReport(BaseModel):
     modules: list[ModuleStatus]
     overall: float | None  # the mean of the assessed skill bands, rounded; None before any band
     partial: bool  # true while any skill is not assessed
-    sample: bool = False  # true when a skill band in the overall came from a quick sample
+    # the quick sample mock, or a skill band in the overall came from a quick sample
+    sample: bool = False
     overall_note: str
     overall_source_url: str = SCORING_SOURCE_URL
     next_module: NextModule | None = None
@@ -269,6 +270,12 @@ def _missing_clauses(modules: list[ModuleStatus]) -> list[str]:
     return clauses
 
 
+SAMPLE_NOTE = (
+    "SAMPLE: a quick test with a handful of questions per module on short clocks, for checking "
+    "the flow. These bands are NOT comparable to a real mock score. "
+)
+
+
 def _overall_note(modules: list[ModuleStatus], overall: float | None) -> str:
     note = _overall_core(modules, overall)
     sampled = [m.label for m in modules if m.sample and m.band is not None]
@@ -346,12 +353,13 @@ def build_report(loaded: LoadedMock) -> MockReport:
     modules = module_statuses(loaded)
     bands = [m.band for m in modules if m.band is not None]
     overall = overall_band(bands)
+    sample = loaded.mock.sample
     return MockReport(
         id=loaded.mock.id, created_at=loaded.mock.created_at, modules=modules, overall=overall,
         partial=len(bands) < len(modules) or any(m.band_partial for m in modules),
-        sample=any(m.sample and m.band is not None for m in modules),
-        overall_note=_overall_note(modules, overall),
+        overall_note=(SAMPLE_NOTE if sample else "") + _overall_note(modules, overall),
         next_module=next_module(modules),
+        sample=sample or any(m.sample and m.band is not None for m in modules),
     )
 
 
